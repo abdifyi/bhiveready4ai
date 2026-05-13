@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Program sequencing, BHive AI Adoption Curriculum</title>
+<style>
+  :root {
+    --gray-50:  #F9FAFB;
+    --gray-100: #F3F4F6;
+    --gray-200: #E5E7EB;
+    --gray-300: #D1D5DB;
+    --gray-400: #9CA3AF;
+    --gray-500: #6B7280;
+    --gray-600: #4B5563;
+    --gray-700: #374151;
+    --gray-800: #1F2937;
+    --gray-900: #111827;
+
+    --trucking:   #2C5F8C;
+    --trucking-tint: #E4EBF3;
+    --healthcare: #2C7A7B;
+    --healthcare-tint: #DCEDED;
+    --legal:      #1F4E79;
+    --legal-tint: #D6E3F0;
+    --accounting: #B7791F;
+    --accounting-tint: #FBECCB;
+
+    --shared: #B7791F;
+    --shared-tint: #FBECCB;
+    --shared-soft: #FDF6E7;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    color: var(--gray-900);
+    background: #ffffff;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 40px 24px 64px; }
+
+  .back-link {
+    display: inline-block;
+    font-size: 12px; color: var(--gray-500);
+    text-decoration: none;
+    letter-spacing: 0.4px;
+    margin-bottom: 28px;
+    transition: color 0.15s ease;
+  }
+  .back-link:hover { color: var(--gray-900); }
+
+  header { margin-bottom: 40px; }
+  .eyebrow {
+    font-size: 11px; color: var(--gray-500); text-transform: uppercase;
+    letter-spacing: 1.6px; font-weight: 600; margin-bottom: 12px;
+  }
+  h1 {
+    font-size: 34px; font-weight: 600; margin: 0 0 12px;
+    color: var(--gray-900); letter-spacing: -0.015em; line-height: 1.2;
+  }
+  .lede {
+    font-size: 16px; color: var(--gray-600); max-width: 760px;
+    line-height: 1.6;
+  }
+
+  .legend {
+    display: flex; gap: 24px; flex-wrap: wrap;
+    margin: 28px 0 8px;
+    font-size: 12px; color: var(--gray-600);
+  }
+  .legend-item { display: flex; align-items: center; gap: 8px; }
+  .legend-swatch {
+    width: 14px; height: 14px;
+    border-radius: 3px;
+    border: 1px solid var(--gray-200);
+  }
+  .legend-swatch.shared { background: var(--shared-tint); border-color: var(--shared); }
+  .legend-swatch.legal { background: var(--legal-tint); border-color: var(--legal); }
+  .legend-swatch.coaching {
+    background: repeating-linear-gradient(45deg, var(--shared-tint), var(--shared-tint) 4px, #ffffff 4px, #ffffff 8px);
+    border-color: var(--shared);
+  }
+
+  .timeline {
+    margin-top: 24px;
+    background: #ffffff;
+    border: 1px solid var(--gray-200);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .week-header {
+    display: grid;
+    grid-template-columns: 140px repeat(4, 1fr);
+    background: var(--gray-50);
+    border-bottom: 1px solid var(--gray-200);
+  }
+  .week-header-corner {
+    padding: 12px 14px;
+    font-size: 11px; color: var(--gray-500);
+    text-transform: uppercase; letter-spacing: 1.4px; font-weight: 600;
+    border-right: 1px solid var(--gray-200);
+  }
+  .week-header-cell {
+    padding: 12px 14px;
+    border-right: 1px solid var(--gray-200);
+  }
+  .week-header-cell:last-child { border-right: none; }
+  .week-num {
+    font-size: 11px; color: var(--gray-500);
+    text-transform: uppercase; letter-spacing: 1.4px; font-weight: 600;
+  }
+  .week-label {
+    font-size: 13px; color: var(--gray-800);
+    font-weight: 500;
+    margin-top: 2px;
+  }
+  .week-dates {
+    font-size: 11px; color: var(--gray-500);
+    margin-top: 2px;
+  }
+
+  .lane {
+    display: grid;
+    grid-template-columns: 140px repeat(4, 1fr);
+    border-bottom: 1px solid var(--gray-200);
+    min-height: 84px;
+  }
+  .lane:last-child { border-bottom: none; }
+
+  .lane-label {
+    padding: 14px;
+    border-right: 1px solid var(--gray-200);
+    background: var(--gray-50);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .lane-name {
+    font-size: 12px; font-weight: 600;
+    color: var(--gray-800);
+    letter-spacing: 0.2px;
+  }
+  .lane-sub {
+    font-size: 11px;
+    color: var(--gray-500);
+    margin-top: 2px;
+  }
+
+  .lane.shared .lane-name { color: var(--shared); }
+  .lane.legal .lane-name { color: var(--legal); }
+  .lane.coaching .lane-name { color: var(--legal); }
+
+  .week-cell {
+    border-right: 1px solid var(--gray-100);
+    padding: 10px 8px;
+    position: relative;
+  }
+  .week-cell:last-child { border-right: none; }
+
+  .session {
+    background: var(--gray-100);
+    border: 1px solid var(--gray-200);
+    border-radius: 3px;
+    padding: 8px 10px;
+    margin-bottom: 6px;
+    cursor: default;
+    transition: all 0.15s ease;
+  }
+  .session:last-child { margin-bottom: 0; }
+  .session:hover {
+    transform: translateY(-1px);
+    border-color: var(--gray-400);
+  }
+
+  .session.shared {
+    background: var(--shared-tint);
+    border-color: var(--shared);
+  }
+  .session.legal {
+    background: var(--legal-tint);
+    border-color: var(--legal);
+  }
+
+  .session-code {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+  }
+  .session.shared .session-code { color: var(--shared); }
+  .session.legal .session-code { color: var(--legal); }
+
+  .session-title {
+    font-size: 12.5px;
+    color: var(--gray-900);
+    font-weight: 500;
+    margin-top: 3px;
+    line-height: 1.35;
+  }
+
+  .coaching-bar {
+    grid-column: 2 / -1;
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .coaching-content {
+    width: 100%;
+    background: repeating-linear-gradient(45deg, var(--shared-tint), var(--shared-tint) 6px, #ffffff 6px, #ffffff 12px);
+    border: 1px dashed var(--shared);
+    border-radius: 3px;
+    padding: 12px 16px;
+    text-align: center;
+  }
+  .coaching-code {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    color: var(--shared);
+  }
+  .coaching-title {
+    font-size: 12.5px;
+    color: var(--gray-900);
+    font-weight: 500;
+    margin-top: 3px;
+  }
+  .coaching-sub {
+    font-size: 11px;
+    color: var(--gray-600);
+    margin-top: 3px;
+  }
+
+  .empty-cell {
+    font-size: 11px;
+    color: var(--gray-400);
+    text-align: center;
+    padding-top: 20px;
+    font-style: italic;
+  }
+
+  .notes {
+    margin-top: 36px;
+    padding: 20px 24px;
+    background: var(--gray-50);
+    border: 1px solid var(--gray-200);
+    border-radius: 6px;
+  }
+  .notes-title {
+    font-size: 11px; color: var(--gray-500);
+    text-transform: uppercase; letter-spacing: 1.4px; font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .notes ul {
+    margin: 0; padding-left: 18px;
+    font-size: 13.5px; color: var(--gray-700);
+    line-height: 1.6;
+  }
+  .notes li { margin-bottom: 8px; }
+  .notes li:last-child { margin-bottom: 0; }
+  .notes strong { color: var(--gray-900); font-weight: 600; }
+
+  .vertical-selector {
+    display: flex; gap: 8px; flex-wrap: wrap;
+    margin: 8px 0 20px;
+  }
+  .vertical-tab {
+    background: #ffffff;
+    border: 1px solid var(--gray-200);
+    border-radius: 4px;
+    padding: 6px 14px;
+    font-size: 13px;
+    color: var(--gray-600);
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+  .vertical-tab:hover {
+    border-color: var(--gray-400);
+    color: var(--gray-900);
+  }
+  .vertical-tab.active {
+    background: var(--legal-tint);
+    border-color: var(--legal);
+    color: var(--legal);
+    font-weight: 600;
+  }
+
+  footer {
+    margin-top: 56px; padding-top: 24px;
+    border-top: 1px solid var(--gray-200);
+    font-size: 12px; color: var(--gray-500);
+    display: flex; justify-content: space-between;
+  }
+
+  @media (max-width: 880px) {
+    .week-header, .lane {
+      grid-template-columns: 100px repeat(4, 1fr);
+    }
+    .session-title { font-size: 11.5px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <a href="index.html" class="back-link">← BHive AI Adoption Curriculum</a>
+
+  <header>
+    <div class="eyebrow">Program sequencing</div>
+    <h1>30-day sprint timeline</h1>
+    <p class="lede">How the curriculum sequences across the 30-day sprint. The shared track runs first (all four cohorts in the room together), followed by vertical-specific modules in parallel cohorts. Drop-in office hours run across the full sprint rather than slotting into one week.</p>
+  </header>
+
+  <div class="vertical-selector">
+    <button class="vertical-tab active" data-vertical="legal">Legal</button>
+    <button class="vertical-tab" disabled style="opacity: 0.5; cursor: not-allowed;">Trucking</button>
+    <button class="vertical-tab" disabled style="opacity: 0.5; cursor: not-allowed;">Healthcare</button>
+    <button class="vertical-tab" disabled style="opacity: 0.5; cursor: not-allowed;">Accounting</button>
+  </div>
+
+  <div class="legend">
+    <div class="legend-item">
+      <div class="legend-swatch shared"></div>
+      <span>Shared (all four cohorts in the room)</span>
+    </div>
+    <div class="legend-item">
+      <div class="legend-swatch legal"></div>
+      <span>Legal-only</span>
+    </div>
+    <div class="legend-item">
+      <div class="legend-swatch coaching"></div>
+      <span>Drop-in office hours (always-on)</span>
+    </div>
+  </div>
+
+  <div class="timeline">
+
+    <div class="week-header">
+      <div class="week-header-corner">Track</div>
+      <div class="week-header-cell">
+        <div class="week-num">Week 1</div>
+        <div class="week-label">Orient</div>
+        <div class="week-dates">Days 1 to 7</div>
+      </div>
+      <div class="week-header-cell">
+        <div class="week-num">Week 2</div>
+        <div class="week-label">Build</div>
+        <div class="week-dates">Days 8 to 14</div>
+      </div>
+      <div class="week-header-cell">
+        <div class="week-num">Week 3</div>
+        <div class="week-label">Deepen</div>
+        <div class="week-dates">Days 15 to 21</div>
+      </div>
+      <div class="week-header-cell">
+        <div class="week-num">Week 4</div>
+        <div class="week-label">Close</div>
+        <div class="week-dates">Days 22 to 30</div>
+      </div>
+    </div>
+
+    <div class="lane shared">
+      <div class="lane-label">
+        <div class="lane-name">Shared</div>
+        <div class="lane-sub">All 4 cohorts</div>
+      </div>
+      <div class="week-cell">
+        <div class="session shared">
+          <div class="session-code">SH-01</div>
+          <div class="session-title">Getting ready for AI</div>
+        </div>
+      </div>
+      <div class="week-cell">
+        <div class="empty-cell">·</div>
+      </div>
+      <div class="week-cell">
+        <div class="session shared">
+          <div class="session-code">SH-02</div>
+          <div class="session-title">Productivity &amp; business process automation</div>
+        </div>
+      </div>
+      <div class="week-cell">
+        <div class="empty-cell">·</div>
+      </div>
+    </div>
+
+    <div class="lane legal">
+      <div class="lane-label">
+        <div class="lane-name">Legal</div>
+        <div class="lane-sub">Cohort-only</div>
+      </div>
+      <div class="week-cell">
+        <div class="empty-cell">·</div>
+      </div>
+      <div class="week-cell">
+        <div class="session legal">
+          <div class="session-code">LG-01</div>
+          <div class="session-title">Drafting with AI</div>
+        </div>
+        <div class="session legal">
+          <div class="session-code">LG-02</div>
+          <div class="session-title">Document review, research &amp; discovery</div>
+        </div>
+      </div>
+      <div class="week-cell">
+        <div class="session legal">
+          <div class="session-code">LG-03</div>
+          <div class="session-title">Front-of-firm &amp; client-facing AI</div>
+        </div>
+      </div>
+      <div class="week-cell">
+        <div class="session legal">
+          <div class="session-code">LG-04</div>
+          <div class="session-title">Governance, confidentiality &amp; compliance</div>
+        </div>
+      </div>
+   
+
+    <div class="lane shared">
+      <div class="lane-label">
+        <div class="lane-name">Office hours</div>
+        <div class="lane-sub">Always-on</div>
+      </div>
+      <div class="coaching-bar">
+        <div class="coaching-content">
+          <div class="coaching-code">SH-03</div>
+          <div class="coaching-title">Drop-in office hours</div>
+          <div class="coaching-sub">Bespoke 1:1, organization working sessions, and drop-in office hours across all 4 weeks, available to all four cohorts</div>
+        </div>
+      </div>
+    </div> </div>
+</div>
+
+  <div class="notes">
+    <div class="notes-title">Sequencing notes</div>
+    <ul>
+      <li><strong>Week 1, shared.</strong> All four cohorts begin together with SH-01 Getting ready for AI. The shared start anchors a common vocabulary and risk frame before each vertical splits off.</li>
+      <li><strong>Week 2, legal split.</strong> The legal cohort moves into the highest-volume use cases first (drafting and document review), so participants get hands on the most leveraged tools early.</li>
+      <li><strong>Week 3, shared mid-point + legal deep-dive.</strong> The four cohorts come back together for SH-02 (productivity and business process automation), with the legal cohort also running LG-03 front-of-firm during the week.</li>
+      <li><strong>Week 4, governance close.</strong> Legal closes with LG-04 governance and compliance, which depends on the practical experience accumulated in weeks 2 and 3.</li>
+      <li><strong>Office hours throughout.</strong> SH-03 is not a weekly session; it is open booking against the facilitator across the 30 days, sized to demand, and available to all four cohorts.</li>
+    </ul>
+  </div>
+
+  <footer>
+    <span>BHive AI Adoption Curriculum, program sequencing, Draft v0.1</span>
+    <span>Curriculum Design and Delivery Lead: Abdi Aidid</span>
+  </footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Legal, BHive AI Adoption Curriculum</title>
+<style>
+  :root {
+    --gray-50:  #F9FAFB;
+    --gray-100: #F3F4F6;
+    --gray-200: #E5E7EB;
+    --gray-300: #D1D5DB;
+    --gray-400: #9CA3AF;
+    --gray-500: #6B7280;
+    --gray-600: #4B5563;
+    --gray-700: #374151;
+    --gray-800: #1F2937;
+    --gray-900: #111827;
+
+    --legal: #1F4E79;
+    --legal-dark: #143656;
+    --legal-soft: #EDF3F9;
+    --legal-tint: #D6E3F0;
+
+    --shared: #B7791F;
+    --shared-soft: #FDF6E7;
+    --shared-tint: #FBECCB;
+
+    --trucking: #2C5F8C;
+    --healthcare: #2C7A7B;
+    --accounting: #B7791F;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    color: var(--gray-900);
+    background: #ffffff;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 40px 24px 64px; }
+
+  .back-link {
+    display: inline-block;
+    font-size: 12px; color: var(--gray-500);
+    text-decoration: none;
+    letter-spacing: 0.4px;
+    margin-bottom: 28px;
+    transition: color 0.15s ease;
+  }
+  .back-link:hover { color: var(--gray-900); }
+
+  header {
+    margin-bottom: 40px;
+    padding-left: 16px;
+    border-left: 4px solid var(--legal);
+  }
+  .eyebrow {
+    font-size: 11px; color: var(--legal); text-transform: uppercase;
+    letter-spacing: 1.6px; font-weight: 700; margin-bottom: 12px;
+  }
+  h1 {
+    font-size: 34px; font-weight: 600; margin: 0 0 12px;
+    color: var(--gray-900); letter-spacing: -0.015em; line-height: 1.2;
+  }
+  .lede {
+    font-size: 16px; color: var(--gray-600); max-width: 720px;
+    line-height: 1.6;
+  }
+  .meta {
+    display: flex; gap: 28px; flex-wrap: wrap;
+    margin-top: 20px;
+    font-size: 13px; color: var(--gray-600);
+  }
+  .meta strong { color: var(--gray-800); font-weight: 600; }
+
+  .section-label {
+    font-size: 11px; color: var(--gray-500); text-transform: uppercase;
+    letter-spacing: 1.6px; font-weight: 600; margin: 32px 0 16px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-label .count {
+    background: var(--gray-100);
+    color: var(--gray-600);
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 10.5px;
+    letter-spacing: 0.6px;
+  }
+
+  .controls {
+    display: flex; gap: 12px;
+    margin-bottom: 16px;
+  }
+  .control-btn {
+    background: #ffffff;
+    border: 1px solid var(--gray-200);
+    border-radius: 4px;
+    padding: 6px 12px;
+    font-size: 12px;
+    color: var(--gray-600);
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+  .control-btn:hover {
+    border-color: var(--gray-400);
+    color: var(--gray-900);
+  }
+
+  .module {
+    border: 1px solid var(--gray-200);
+    border-left: 4px solid var(--legal);
+    border-radius: 4px;
+    margin-bottom: 12px;
+    overflow: hidden;
+    transition: border-color 0.15s ease;
+  }
+  .module:hover {
+    border-color: var(--gray-300);
+    border-left-color: var(--legal-dark);
+  }
+  .module.open {
+    border-color: var(--legal);
+    border-left-color: var(--legal-dark);
+  }
+
+  .module.shared-module {
+    border-left-color: var(--shared);
+    border-left-width: 4px;
+    border-left-style: dashed;
+  }
+  .module.shared-module:hover { border-left-color: var(--shared); }
+  .module.shared-module.open { border-color: var(--shared); }
+
+  .module-header {
+    display: grid;
+    grid-template-columns: 52px 1fr auto auto;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 20px;
+    cursor: pointer;
+    background: #ffffff;
+    user-select: none;
+    transition: background 0.15s ease;
+  }
+  .module-header:hover { background: var(--gray-50); }
+  .module.open .module-header { background: var(--legal-soft); }
+  .module.shared-module.open .module-header { background: var(--shared-soft); }
+
+  .module-code {
+    font-size: 11px; font-weight: 700;
+    color: var(--legal);
+    letter-spacing: 1.4px;
+    padding: 4px 8px;
+    background: var(--legal-tint);
+    border-radius: 3px;
+    text-align: center;
+  }
+  .module.shared-module .module-code {
+    color: var(--shared);
+    background: var(--shared-tint);
+  }
+
+  .module-titles { min-width: 0; }
+  .module-title {
+    font-size: 16.5px; font-weight: 600;
+    color: var(--gray-900);
+    margin: 0 0 4px;
+    letter-spacing: -0.005em;
+  }
+  .module-subtitle {
+    font-size: 13px; color: var(--gray-600);
+    margin: 0;
+    line-height: 1.45;
+  }
+
+  .module-meta {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    padding: 3px 8px;
+    border-radius: 3px;
+    border: 1px solid transparent;
+    white-space: nowrap;
+  }
+
+  .pill-share {
+    color: var(--gray-700);
+    background: var(--gray-100);
+    border-color: var(--gray-200);
+  }
+  .pill-share-shared {
+    color: var(--shared);
+    background: var(--shared-soft);
+    border-color: var(--shared-tint);
+  }
+
+  .vertical-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 3px;
+  }
+  .dot-tr { background: var(--trucking); }
+  .dot-hc { background: var(--healthcare); }
+  .dot-ac { background: var(--accounting); }
+
+  .module-chevron {
+    color: var(--gray-400);
+    font-size: 20px;
+    line-height: 1;
+    transition: transform 0.2s ease, color 0.15s ease;
+    font-weight: 300;
+  }
+  .module.open .module-chevron {
+    transform: rotate(90deg);
+    color: var(--legal);
+  }
+  .module.shared-module.open .module-chevron { color: var(--shared); }
+
+  .module-body {
+    display: none;
+    padding: 4px 20px 24px;
+    background: #ffffff;
+  }
+  .module.open .module-body { display: block; }
+
+  .field {
+    padding: 18px 0;
+    border-top: 1px solid var(--gray-100);
+  }
+  .field:first-child { padding-top: 12px; }
+  .field-label {
+    font-size: 11px; color: var(--legal); text-transform: uppercase;
+    letter-spacing: 1.4px; font-weight: 700; margin-bottom: 10px;
+  }
+  .module.shared-module .field-label { color: var(--shared); }
+
+  .field-body {
+    font-size: 14.5px; color: var(--gray-700);
+    line-height: 1.65;
+  }
+  .field-body p { margin: 0 0 10px; }
+  .field-body p:last-child { margin-bottom: 0; }
+  .field-body ul {
+    margin: 0; padding-left: 18px;
+  }
+  .field-body li {
+    margin-bottom: 8px;
+  }
+  .field-body li:last-child { margin-bottom: 0; }
+  .activity-type {
+    font-weight: 600; color: var(--gray-900);
+  }
+
+  .shared-callout {
+    margin: 24px 0 12px;
+    padding: 14px 16px;
+    background: var(--shared-soft);
+    border: 1px solid var(--shared-tint);
+    border-radius: 4px;
+    font-size: 13px;
+    color: var(--gray-700);
+    line-height: 1.55;
+  }
+  .shared-callout strong { color: var(--shared); font-weight: 700; }
+
+  .resource-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 10px;
+    margin-top: 4px;
+  }
+  .resource-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 14px;
+    background: #ffffff;
+    border: 1px solid var(--gray-200);
+    border-radius: 4px;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.15s ease;
+  }
+  .resource-card:hover {
+    border-color: var(--gray-400);
+  }
+  .resource-icon {
+    flex-shrink: 0;
+    padding: 4px 8px;
+    background: var(--gray-100);
+    color: var(--gray-500);
+    border-radius: 3px;
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+  }
+  .resource-meta {
+    flex: 1; min-width: 0;
+  }
+  .resource-title {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--gray-900);
+    line-height: 1.3;
+  }
+  .resource-sub {
+    font-size: 12px;
+    color: var(--gray-600);
+    margin-top: 2px;
+    line-height: 1.35;
+  }
+  .resource-action {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--gray-500);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .resource-card-pending {
+    cursor: not-allowed;
+    background: var(--gray-50);
+  }
+  .resource-card-pending:hover {
+    border-color: var(--gray-200);
+  }
+  .resource-card-pending .resource-title {
+    color: var(--gray-700);
+  }
+
+  .banks-intro {
+    font-size: 14px;
+    color: var(--gray-600);
+    margin: 0 0 20px;
+    max-width: 720px;
+    line-height: 1.55;
+  }
+  .resources-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 12px;
+  }
+  .resource-tile {
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border: 1px solid var(--gray-200);
+    border-radius: 6px;
+    padding: 18px 20px;
+    transition: border-color 0.15s ease;
+    min-height: 200px;
+  }
+  .resource-tile:hover {
+    border-color: var(--gray-400);
+  }
+  .resource-tile-icon {
+    align-self: flex-start;
+    padding: 2px 7px;
+    color: var(--gray-500);
+    background: var(--gray-100);
+    border-radius: 3px;
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    margin-bottom: 14px;
+  }
+  .resource-tile[data-shared="true"] .resource-tile-icon {
+    background: var(--gray-100);
+    color: var(--gray-500);
+  }
+  .resource-tile-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .tag {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    padding: 2px 7px;
+    border-radius: 3px;
+  }
+  .tag-module {
+    background: transparent;
+    color: var(--legal);
+    border: 1px solid var(--legal-tint);
+  }
+  .tag-shared-no {
+    color: var(--gray-500);
+    background: transparent;
+    border: 1px solid var(--gray-200);
+  }
+  .tag-shared-yes {
+    color: var(--shared);
+    background: transparent;
+    border: 1px solid var(--shared-tint);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .tag-shared-yes .vertical-dot {
+    margin-right: 0;
+    width: 5px; height: 5px;
+  }
+  .resource-tile-title {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--gray-900);
+    margin: 0 0 6px;
+    letter-spacing: -0.005em;
+    line-height: 1.3;
+  }
+  .resource-tile-desc {
+    font-size: 12.5px;
+    color: var(--gray-600);
+    margin: 0;
+    line-height: 1.55;
+    flex: 1;
+  }
+
+  .shared-detail {
+    margin-top: 12px;
+    padding: 10px 12px;
+    background: var(--shared-soft);
+    border-left: 3px solid var(--shared);
+    border-radius: 0 3px 3px 0;
+    font-size: 13px;
+    color: var(--gray-700);
+    line-height: 1.5;
+  }
+  .shared-detail strong { color: var(--shared); font-weight: 700; }
+
+  footer {
+    margin-top: 56px; padding-top: 24px;
+    border-top: 1px solid var(--gray-200);
+    font-size: 12px; color: var(--gray-500);
+    display: flex; justify-content: space-between;
+  }
+
+  .view-toggle {
+    display: inline-flex;
+    background: var(--gray-100);
+    border-radius: 6px;
+    padding: 3px;
+    margin-bottom: 24px;
+  }
+  .view-tab {
+    background: transparent;
+    border: none;
+    padding: 7px 18px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--gray-600);
+    cursor: pointer;
+    font-family: inherit;
+    border-radius: 4px;
+    transition: all 0.15s ease;
+  }
+  .view-tab:hover {
+    color: var(--gray-900);
+  }
+  .view-tab.active {
+    background: #ffffff;
+    color: var(--legal);
+  }
+
+  .seq-intro {
+    font-size: 14.5px;
+    color: var(--gray-700);
+    line-height: 1.65;
+    margin-bottom: 24px;
+    max-width: 760px;
+  }
+  .seq-intro p { margin: 0; }
+
+  .seq-legend {
+    display: flex; gap: 24px; flex-wrap: wrap;
+    margin-bottom: 16px;
+    font-size: 12px; color: var(--gray-600);
+  }
+  .seq-legend-item { display: flex; align-items: center; gap: 8px; }
+  .seq-legend-swatch {
+    width: 14px; height: 14px;
+    border-radius: 3px;
+    border: 1px solid var(--gray-200);
+  }
+  .seq-legend-swatch.seq-shared { background: var(--shared-tint); border-color: var(--shared); }
+  .seq-legend-swatch.seq-legal { background: var(--legal-tint); border-color: var(--legal); }
+  .seq-legend-swatch.seq-officehours {
+    background: repeating-linear-gradient(45deg, var(--shared-tint), var(--shared-tint) 4px, #ffffff 4px, #ffffff 8px);
+    border-color: var(--shared);
+  }
+
+  .timeline {
+    margin-top: 8px;
+    background: #ffffff;
+    border: 1px solid var(--gray-200);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .week-header {
+    display: grid;
+    grid-template-columns: 140px repeat(4, 1fr);
+    background: var(--gray-50);
+    border-bottom: 1px solid var(--gray-200);
+  }
+  .week-header-corner {
+    padding: 12px 14px;
+    font-size: 11px; color: var(--gray-500);
+    text-transform: uppercase; letter-spacing: 1.4px; font-weight: 600;
+    border-right: 1px solid var(--gray-200);
+  }
+  .week-header-cell {
+    padding: 12px 14px;
+    border-right: 1px solid var(--gray-200);
+  }
+  .week-header-cell:last-child { border-right: none; }
+  .week-num {
+    font-size: 11px; color: var(--gray-500);
+    text-transform: uppercase; letter-spacing: 1.4px; font-weight: 600;
+  }
+  .week-label {
+    font-size: 13px; color: var(--gray-800);
+    font-weight: 500;
+    margin-top: 2px;
+  }
+  .week-dates {
+    font-size: 11px; color: var(--gray-500);
+    margin-top: 2px;
+  }
+  .lane {
+    display: grid;
+    grid-template-columns: 140px repeat(4, 1fr);
+    border-bottom: 1px solid var(--gray-200);
+    min-height: 84px;
+  }
+  .lane:last-child { border-bottom: none; }
+  .lane-label {
+    padding: 14px;
+    border-right: 1px solid var(--gray-200);
+    background: var(--gray-50);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .lane-name {
+    font-size: 12px; font-weight: 600;
+    color: var(--gray-800);
+    letter-spacing: 0.2px;
+  }
+  .lane-sub {
+    font-size: 11px;
+    color: var(--gray-500);
+    margin-top: 2px;
+  }
+  .lane-name-shared { color: var(--shared); }
+  .lane-name-legal { color: var(--legal); }
+  .week-cell {
+    border-right: 1px solid var(--gray-100);
+    padding: 10px 8px;
+    position: relative;
+  }
+  .week-cell:last-child { border-right: none; }
+  .session {
+    background: var(--gray-100);
+    border: 1px solid var(--gray-200);
+    border-radius: 3px;
+    padding: 8px 10px;
+    margin-bottom: 6px;
+    transition: all 0.15s ease;
+  }
+  .session:last-child { margin-bottom: 0; }
+  .session:hover {
+    transform: translateY(-1px);
+    border-color: var(--gray-400);
+  }
+  .session-shared {
+    background: var(--shared-tint);
+    border-color: var(--shared);
+  }
+  .session-legal {
+    background: var(--legal-tint);
+    border-color: var(--legal);
+  }
+  .session-code {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+  }
+  .session-code-shared { color: var(--shared); }
+  .session-code-legal { color: var(--legal); }
+  .session-title {
+    font-size: 12.5px;
+    color: var(--gray-900);
+    font-weight: 500;
+    margin-top: 3px;
+    line-height: 1.35;
+  }
+  .officehours-bar {
+    grid-column: 2 / -1;
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .officehours-content {
+    width: 100%;
+    background: repeating-linear-gradient(45deg, var(--shared-tint), var(--shared-tint) 6px, #ffffff 6px, #ffffff 12px);
+    border: 1px dashed var(--shared);
+    border-radius: 3px;
+    padding: 12px 16px;
+    text-align: center;
+  }
+  .officehours-code {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    color: var(--shared);
+  }
+  .officehours-title {
+    font-size: 12.5px;
+    color: var(--gray-900);
+    font-weight: 500;
+    margin-top: 3px;
+  }
+  .officehours-sub {
+    font-size: 11px;
+    color: var(--gray-600);
+    margin-top: 3px;
+  }
+  .empty-cell {
+    font-size: 11px;
+    color: var(--gray-400);
+    text-align: center;
+    padding-top: 20px;
+    font-style: italic;
+  }
+  .seq-notes {
+    margin-top: 32px;
+    padding: 20px 24px;
+    background: var(--gray-50);
+    border: 1px solid var(--gray-200);
+    border-radius: 6px;
+  }
+  .seq-notes-title {
+    font-size: 11px; color: var(--gray-500);
+    text-transform: uppercase; letter-spacing: 1.4px; font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .seq-notes ul {
+    margin: 0; padding-left: 18px;
+    font-size: 13.5px; color: var(--gray-700);
+    line-height: 1.6;
+  }
+  .seq-notes li { margin-bottom: 8px; }
+  .seq-notes li:last-child { margin-bottom: 0; }
+  .seq-notes strong { color: var(--gray-900); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <a href="index.html" class="back-link">← BHive AI Adoption Curriculum</a>
+
+  <header>
+    <div class="eyebrow">Vertical track, LG</div>
+    <h1>Legal</h1>
+    <p class="lede">Solo practitioners, boutiques, and small firms (≤20 lawyers) across litigation, corporate, real estate, immigration, family, and other common small-firm practice areas. Four legal-specific modules plus three shared modules, delivered over a 30-day sprint.</p>
+    <div class="meta">
+      <span><strong>4</strong> legal modules</span>
+      <span><strong>3</strong> shared modules</span>
+      <span><strong>30</strong> days</span>
+      <span><strong>v0.6</strong> draft</span>
+    </div>
+  </header>
+
+  <div class="view-toggle">
+    <button class="view-tab active" data-view="curriculum" onclick="switchView('curriculum')">Curriculum</button>
+    <button class="view-tab" data-view="sequencing" onclick="switchView('sequencing')">Sequencing</button>
+  </div>
+
+  <div class="view view-curriculum" id="view-curriculum">
+
+  <div class="controls">
+    <button class="control-btn" onclick="setAll(true)">Expand all</button>
+    <button class="control-btn" onclick="setAll(false)">Collapse all</button>
+  </div>
+
+  <div class="section-label">
+    Shared modules <span class="count">3</span>
+  </div>
+
+  <div class="shared-callout">
+    <strong>Shared modules.</strong> These modules are delivered to all four BHive verticals together: trucking, healthcare, legal, and accounting in the same room. The cross-sector exchange is part of the design.
+  </div>
+
+  <div class="module shared-module" data-id="sh-01">
+    <div class="module-header" onclick="toggle(this)">
+      <div class="module-code">SH-01</div>
+      <div class="module-titles">
+        <h2 class="module-title">Getting ready for AI</h2>
+        <p class="module-subtitle">Baseline literacy, capability and risk landscape, and what the organization needs to decide before adopting</p>
+      </div>
+      <div class="module-meta">        <span class="pill pill-share-shared" title="Delivered to all four cohorts together">
+          <span class="vertical-dot dot-tr"></span><span class="vertical-dot dot-hc"></span><span class="vertical-dot dot-ac"></span>
+          All four cohorts
+        </span>
+      </div>
+      <div class="module-chevron">›</div>
+    </div>
+    <div class="module-body">
+      <div class="field">
+        <div class="field-label">Module overview</div>
+        <div class="field-body">
+          <p>The opening module of the program, delivered to all four BHive cohorts together. Participants build a working understanding of what generative and agentic AI actually do, where they fail, and how those failure modes map onto small-business practice. The session combines plain-language explanation with a short capability tour of three representative tools, so participants leave with intuition rather than abstractions.</p>
+          <p>From there, participants move into a structured readiness exercise. Each participant assesses their organization against six dimensions, surfaces the highest-value entry points for adoption, and identifies the decisions the business needs to make before any procurement conversation. The cross-vertical exchange is part of the design: a lawyer, a physician, a trucker, and an accountant comparing notes on what readiness looks like surfaces patterns no single-vertical session would. The module closes with a framing exercise on how to bring partners, staff, and decision-makers along, so the organization moves together rather than in fragments.</p>
+          </div>
+      </div>
+      <div class="field">
+        <div class="field-label">Learning objectives</div>
+        <div class="field-body">
+          <ul>
+            <li>Explain in plain language what generative AI, agentic AI, and AI-enabled legal-tech products are and how they differ.</li>
+            <li>Identify the categories of risk most relevant to small businesses (confidentiality, accuracy, professional duty or regulatory exposure, vendor dependency) and where each tends to materialize in the participant's sector.</li>
+            <li>Conduct a basic readiness assessment of the organization across operating model, technology baseline, staff capacity, and data sensitivity, and identify the two or three highest-value entry points for AI adoption.</li>
+            <li>Distinguish AI strategy from AI procurement and name the decisions the business needs to make before signing any vendor agreement.</li>
+            <li>Frame the conversation with partners, staff, and decision-makers so that the organization moves together rather than in fragments.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="field">
+        <div class="field-label">Activities</div>
+        <div class="field-body">
+          <ul>
+            <li><span class="activity-type">Capability tour.</span> Facilitator-led walk-through of three representative tools (general-purpose, sector-specific, embedded-in-product) so participants see the actual interface, not just hear about it.</li>
+            <li><span class="activity-type">Workshop.</span> Participants complete a structured readiness assessment of their organization against six dimensions and identify their two or three highest-priority entry points.</li>
+            <li><span class="activity-type">Cross-vertical exchange.</span> Mixed small groups (one participant from each vertical) share their readiness assessments and surface patterns; facilitator maps common gaps across the cohort.</li>
+            <li><span class="activity-type">Scenario exercise.</span> Three short cases on adoption failure modes (rushed rollout, fragmented adoption, indefinite delay), what went wrong and what the organization should have done.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="field">
+        <div class="field-label">Deliverable</div>
+        <div class="field-body"><p>An organization-level readiness brief covering a one-page assessment of the current AI posture, the two or three entry points the organization will pursue in the next 90 days, the decisions the business needs to make before procuring, and the internal communication plan for getting partners and staff aligned.</p></div>
+      </div>
+      <div class="field">
+        <div class="field-label">Resources</div>
+        <div class="field-body">
+          <div class="resource-grid">
+            <a href="SH-01_Getting_ready_for_AI.pptx" class="resource-card" download>
+              <div class="resource-icon">PPTX</div>
+              <div class="resource-meta">
+                <div class="resource-title">Presentation deck</div>
+                <div class="resource-sub">12 slides for facilitator-led delivery</div>
+              </div>
+              <div class="resource-action">Download</div>
+            </a>
+            <a href="SH-01_Getting_ready_for_AI_one_pager.docx" class="resource-card" download>
+              <div class="resource-icon">DOCX</div>
+              <div class="resource-meta">
+                <div class="resource-title">One-pager summary</div>
+                <div class="resource-sub">Module overview for participants and stakeholders</div>
+              </div>
+              <div class="resource-action">Download</div>
+            </a>
+            <a href="SH-01_self_assessment.html" class="resource-card">
+              <div class="resource-icon">TOOL</div>
+              <div class="resource-meta">
+                <div class="resource-title">Self-assessment tool</div>
+                <div class="resource-sub">Knowledge quiz and readiness scorecard with downloadable results</div>
+              </div>
+              <div class="resource-action">Open</div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="module shared-module" data-id="sh-02">
+    <div class="module-header" onclick="toggle(this)">
+      <div class="module-code">SH-02</div>
+      <div class="module-titles">
+        <h2 class="module-title">Productivity and business process automation</h2>
+        <p class="module-subtitle">Mapping, building, and operating AI-assisted workflows across the back office: invoicing, scheduling, intake, knowledge, and the rest</p>
+      </div>
+      <div class="module-meta">        <span class="pill pill-share-shared" title="Delivered to all four cohorts together">
+          <span class="vertical-dot dot-tr"></span><span class="vertical-dot dot-hc"></span><span class="vertical-dot dot-ac"></span>
+          All four cohorts
+        </span>
+      </div>
+      <div class="module-chevron">›</div>
+    </div>
+    <div class="module-body">
+      <div class="field">
+        <div class="field-label">Module overview</div>
+        <div class="field-body">
+          <p>The single biggest productivity gain for most small businesses is not substantive AI; it is automating the back office. Invoicing, intake, scheduling, knowledge management, internal communications: every vertical loses meaningful time to the same set of workflows, and the tooling to automate them looks almost identical across sectors. This shared module brings the four BHive cohorts together to learn the patterns once, see how each sector adapts them, and leave with concrete automations running in their own firms.</p>
+          <p>The cross-sector exchange is part of the design. A lawyer, a physician, a trucker, and an accountant comparing notes on intake automation surfaces patterns no single-vertical session would. The module is hands-on: each participant builds at least one end-to-end automation during the session, in production by the end of the day, and leaves with a 90-day measurement plan to evaluate whether it actually saved time and money.</p>
+        </div>
+      </div>
+      <div class="field">
+        <div class="field-label">Learning objectives</div>
+        <div class="field-body">
+          <ul>
+            <li>Map the participant's organization across a standard set of back-office workflows (intake, scheduling, invoicing, document handling, internal knowledge, recurring communications) and quantify where time is currently lost.</li>
+            <li>Identify which workflows are best automated with off-the-shelf tools, which with light AI assistance, and which with deeper integration or custom builds.</li>
+            <li>Apply a build-vs-buy framework for SMB automation, including total cost of ownership, vendor dependency, and exit considerations.</li>
+            <li>Build at least one end-to-end automation during the module, running in production by the end of the session.</li>
+            <li>Establish a measurement approach so the firm knows whether the automation actually saved time and money three months in.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="field">
+        <div class="field-label">Activities</div>
+        <div class="field-body">
+          <ul>
+            <li><span class="activity-type">Cross-vertical mapping.</span> Mixed small groups (one participant from each vertical) compare their highest-friction workflows; facilitator surfaces patterns and divergences across sectors.</li>
+            <li><span class="activity-type">Tool tour.</span> Demo of representative tools across three categories: workflow automation (Zapier, Make), AI-native automation (agents, MCP), and embedded automation in existing software (CRM, practice management, accounting).</li>
+            <li><span class="activity-type">Hands-on build.</span> Participants choose one workflow from their own organization and build a working automation during the session. Facilitator floats; peers troubleshoot.</li>
+            <li><span class="activity-type">Show-and-tell.</span> Three to five participants demo what they built; cohort gives feedback on what would translate to their own sector.</li>
+            <li><span class="activity-type">Measurement workshop.</span> Participants define the metric and cadence for evaluating their automation, and the trigger for shutting it down if it does not pay off.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="field">
+        <div class="field-label">Deliverable</div>
+        <div class="field-body"><p>An automation portfolio for the participant's organization covering a workflow map of back-office processes with friction and opportunity scored, at least one working automation in production with documentation, a build-vs-buy decision recorded for the next two priority workflows, and a 90-day measurement plan with concrete metrics and a kill-switch trigger.</p></div>
+      </div>
+      <div class="field">
+        <div class="field-label">Resources</div>
+        <div class="field-body">
+          <div class="resource-grid">
+            <div class="resource-card resource-card-pending" title="Coming soon">
+              <div class="resource-icon">TOOL</div>
+              <div class="resource-meta">
+                <div class="resource-title">Self-assessment tool</div>
+                <div class="resource-sub">Knowledge quiz and readiness scorecard with downloadable results</div>
+              </div>
+              <div class="resource-action">Coming soon</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="module shared-module" data-id="sh-03">
+    <div class="module-header" onclick="toggle(this)">
+      <div class="module-code">SH-03</div>
+      <div class="module-titles">
+        <h2 class="module-title">Drop-in office hours</h2>
+        <p class="module-subtitle">Bespoke, on-demand sessions for each organization's actual problems, not the curriculum's general ones</p>
+      </div>
+      <div class="module-meta">        <span class="pill pill-share-shared" title="Available to all four cohorts">
+          <span class="vertical-dot dot-tr"></span><span class="vertical-dot dot-hc"></span><span class="vertical-dot dot-ac"></span>
+          All four cohorts
+        </span>
+      </div>
+      <div class="module-chevron">›</div>
+    </div>
+    <div class="module-body">
+      <div class="field">
+        <div class="field-label">Module overview</div>
+        <div class="field-body">
+          <p>The rest of the program is built around a common curriculum. This one is not. Drop-in office hours run across the 30-day sprint and are available to each participating organization to use however it actually needs, regardless of vertical. The point is that no curriculum, however well designed, will perfectly anticipate the situation in front of any one organization. This is where the curriculum bends to meet the organization, rather than the other way around.</p>
+          <p>Participants book time individually or as an organization. Sessions might be a working-through of a tool selection that is stuck, a private walk-through of a draft AI use policy, a deeper look at a vendor contract before signing, a hands-on session on a workflow specific to the participant's practice or operating model, or a confidential conversation about something the participant did not want to raise in cohort.</p>
+        </div>
+      </div>
+      <div class="field">
+        <div class="field-label">Learning objectives</div>
+        <div class="field-body">
+          <ul>
+            <li>Apply the frameworks from earlier modules to a problem the organization is actually facing, with direct facilitator support.</li>
+            <li>Surface and resolve the specific blocker that is keeping the organization from acting on a curriculum module.</li>
+            <li>Get a second set of eyes on a workflow, policy, or vendor decision before the organization commits.</li>
+            <li>Translate cohort material into the participant's own practice area, client base, and operating model.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="field">
+        <div class="field-label">Activities</div>
+        <div class="field-body">
+          <ul>
+            <li><span class="activity-type">One-on-one coaching.</span> Individual sessions between a participant and the facilitator, scheduled across the sprint, on a topic the participant brings.</li>
+            <li><span class="activity-type">Organization working session.</span> A small-group session for a single organization's participants, working through a firm-, practice-, or business-specific question (policy, vendor, workflow) together with the facilitator.</li>
+            <li><span class="activity-type">Drop-in office hours.</span> Recurring open block during the sprint where any participant can join to ask a question or work on a draft alongside the facilitator.</li>
+            <li><span class="activity-type">Asynchronous review.</span> Facilitator written feedback on a draft policy, workflow, or vendor assessment the participant submits between sessions.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="field">
+        <div class="field-label">Deliverable</div>
+        <div class="field-body"><p>Whatever the organization needs. The deliverable is defined by the participant's request rather than the curriculum, and may be a revised version of an artifact from another module (a sharper policy, a better-fitted workflow, a more defensible vendor decision) or a new artifact specific to the participant. A short session log is kept so the organization has a record of what was worked on and the recommendations that came out of it.</p></div>
+      </div>
+      <div class="field">
+        <div class="field-label">Resources</div>
+        <div class="field-body">
+          <div class="resource-grid">
+            <div class="resource-card resource-card-pending" title="Coming soon">
+              <div class="resource-icon">TOOL</div>
+              <div class="resource-meta">
+                <div class="resource-title">Self-assessment tool</div>
+                <div class="resource-sub">Knowledge quiz and readiness scorecard with downloadable results</div>
+              </div>
+              <div class="resource-action">Coming soon</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="section-label">
+    Legal-specific modules <span class="count">4</span>
+  </div>
+
+  <div class="module" data-id="lg-01">
+    <div class="module-header" onclick="toggle(this)">
+      <div class="module-code">LG-01</div>
+      <div class="module-titles">
+        <h2 class="module-title">Drafting with AI</h2>
+        <p class="module-subtitle">Contracts, correspondence, and pleadings, with quality, control, and review discipline</p>
+      </div>
+      <div class="module-meta">        <span class="pill pill-share" title="Legal vertical only">Legal-only</span>
+      </div>
+      <div class="module-chevron">›</div>
+    </div>
+    <div class="module-body">
+      <div class="field">
+        <div class="field-label">Module overview</div>
+        <div class="field-body">
+          <p>The most hands-on module in the legal track. Drafting is the highest-volume, highest-leverage use case for most small firms, and the place where unsupervised AI use most often produces real professional consequences: hallucinated citations, leaked confidential information, fabricated facts, accuracy gaps that survive a quick read. The module is built around getting that under control.</p>
+          <p>Participants start with a side-by-side comparison of general-purpose tools and legal-specific tools on the same task, then move into a structured hands-on lab where they draft a memo, demand letter, or short agreement from a fact pattern. The facilitator reviews each participant's draft against the checklist and returns written feedback. By the end, each participant has a documented firm-specific drafting workflow, including the prompt patterns and review checklist they will use on Monday.</p>
+        </div>
+      </div>
+      <div class="field">
+        <div class="field-label">Learning objectives</div>
+        <div class="field-body">
+          <ul>
+            <li>Identify which drafting tasks are well-suited to AI assistance and which are not, given the firm's practice areas and risk tolerance.</li>
+            <li>Compare general-purpose AI tools (Claude, ChatGPT, Copilot) against legal-specific tools (Harvey, Spellbook, CoCounsel) at a functional level.</li>
+            <li>Apply a working prompt structure for legal drafting that includes role, source materials, output format, and review checkpoints.</li>
+            <li>Run an effective review pass on AI-generated drafts, with explicit checks for accuracy, citation integrity, tone, and confidentiality leakage.</li>
+            <li>Recognize the LSO Rule 3.1 (competence) implications of using AI in drafting and document a defensible workflow.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="field">
+        <div class="field-label">Activities</div>
+        <div class="field-body">
+          <ul>
+            <li><span class="activity-type">Live demo.</span> Side-by-side drafting of a standard letter or short contract using a general-purpose tool and a legal-specific tool, with the facilitator narrating prompt choices and review steps.</li>
+            <li><span class="activity-type">Hands-on lab.</span> Participants draft a memo, demand letter, or short agreement from a fact pattern using their own tool of choice, then run a structured review pass.</li>
+            <li><span class="activity-type">Instructor review and feedback.</span> The facilitator reviews each participant's AI-drafted document against the review checklist and gives written feedback. The debrief surfaces what the AI got wrong, what the human missed, and what the workflow should look like going forward.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="field">
+        <div class="field-label">Deliverable</div>
+        <div class="field-body"><p>A firm-specific drafting workflow document covering the categories of drafting where AI is used, the tool or tools used for each, the prompt patterns adopted, the review checklist, and the documentation practice for files and time entries. Intended as a working artifact the firm can adopt or adapt immediately.</p></div>
+      </div>
+      <div class="field">
+        <div class="field-label">Resources</div>
+        <div class="field-body">
+          <div class="resource-grid">
+            <div class="resource-card resource-card-pending" title="Coming soon">
+              <div class="resource-icon">TOOL</div>
+              <div class="resource-meta">
+                <div class="resource-title">Self-assessment tool</div>
+                <div class="resource-sub">Knowledge quiz and readiness scorecard with downloadable results</div>
+              </div>
+              <div class="resource-action">Coming soon</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="module" data-id="lg-02">
+    <div class="module-header" onclick="toggle(this)">
+      <div class="module-code">LG-02</div>
+      <div class="module-titles">
+        <h2 class="module-title">Document review, research, and discovery</h2>
+        <p class="module-subtitle">AI-assisted review of incoming material: contracts, productions, research, intake documents</p>
+      </div>
+      <div class="module-meta">        <span class="pill pill-share" title="Legal vertical only">Legal-only</span>
+      </div>
+      <div class="module-chevron">›</div>
+    </div>
+    <div class="module-body">
+      <div class="field">
+        <div class="field-label">Module overview</div>
+        <div class="field-body">
+          <p>Small firms spend a disproportionate share of their time reading: contracts that come in for review, productions in litigation, research for opinions, and the inbound paperwork on every new matter. AI changes the economics of this work more than any other category, but unevenly. Some tasks become genuinely faster and better; others appear faster while quietly degrading. This module is about separating the two.</p>
+          <p>The session opens with a tool walk-through on a redacted real-world data set, so participants see how clause extraction, deviation flagging, and clustering actually behave. From there, two hands-on labs: one on contract review against a playbook, one on AI-assisted research with strict citation discipline. The module closes with a case-study discussion of a published AI-citation failure, focused on what the workflow should have caught.</p>
+        </div>
+      </div>
+      <div class="field">
+        <div class="field-label">Learning objectives</div>
+        <div class="field-body">
+          <ul>
+            <li>Distinguish the categories of legal review where AI adds value (summarization, clause extraction, issue spotting, first-pass research) from those where it does not yet (final-form privilege calls, jurisdictionally sensitive analysis).</li>
+            <li>Apply AI tools to contract review tasks: clause extraction, deviation analysis, and risk flagging against a playbook.</li>
+            <li>Use AI-assisted legal research workflows with citation discipline, so every cited authority is verified before it leaves the firm.</li>
+            <li>Structure a discovery or document-production review that uses AI for clustering and prioritization without surrendering professional judgment on relevance and privilege.</li>
+            <li>Document the review workflow for the file in a way that is defensible if challenged.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="field">
+        <div class="field-label">Activities</div>
+        <div class="field-body">
+          <ul>
+            <li><span class="activity-type">Tool walk-through.</span> Demo of contract-review and document-review tools on a redacted real-world data set; participants see how clause extraction, deviation flagging, and clustering work in practice.</li>
+            <li><span class="activity-type">Hands-on lab on contracts.</span> Participants run a vendor agreement or NDA through an AI review tool against a playbook and produce a redline plus a memo to the partner.</li>
+            <li><span class="activity-type">Hands-on lab on research.</span> Participants take a research question, use an AI tool to generate a first-pass answer, and then verify every authority cited. Debrief focuses on what was cited correctly, what was hallucinated, and what was technically real but mis-applied.</li>
+            <li><span class="activity-type">Case study.</span> Discussion of a published AI-citation failure (e.g., Mata v. Avianca and Canadian analogues) with focus on what the workflow should have caught.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="field">
+        <div class="field-label">Deliverable</div>
+        <div class="field-body"><p>A review-workflow protocol for the firm covering when AI is used for contract review, document review, and research; the verification steps required before AI output influences advice or filings; the file documentation expected when AI is used; and the matters and clients excluded from AI-assisted review.</p></div>
+      </div>
+      <div class="field">
+        <div class="field-label">Resources</div>
+        <div class="field-body">
+          <div class="resource-grid">
+            <div class="resource-card resource-card-pending" title="Coming soon">
+              <div class="resource-icon">TOOL</div>
+              <div class="resource-meta">
+                <div class="resource-title">Self-assessment tool</div>
+                <div class="resource-sub">Knowledge quiz and readiness scorecard with downloadable results</div>
+              </div>
+              <div class="resource-action">Coming soon</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="module" data-id="lg-03">
+    <div class="module-header" onclick="toggle(this)">
+      <div class="module-code">LG-03</div>
+      <div class="module-titles">
+        <h2 class="module-title">Front-of-firm and client-facing AI</h2>
+        <p class="module-subtitle">Intake, triage, scheduling, and client communication, with the discipline the practice of law requires</p>
+      </div>
+      <div class="module-meta">        <span class="pill pill-share-shared" title="Pattern shared with Healthcare and Accounting">
+          <span class="vertical-dot dot-hc"></span><span class="vertical-dot dot-ac"></span>
+          Shared pattern
+        </span>
+      </div>
+      <div class="module-chevron">›</div>
+    </div>
+    <div class="module-body">
+      <div class="field">
+        <div class="field-label">Module overview</div>
+        <div class="field-body">
+          <p>Most small firms lose more time to front-of-firm friction (intake, conflicts, scheduling, status updates, demand-of-the-day client emails) than to any single piece of substantive work. AI tools can absorb much of this load, but the front of the firm is also where the firm meets the public, where the unauthorized practice of law line sits, and where confidentiality and privilege get established or compromised before the first substantive call. The module is about the gains and the guardrails together.</p>
+          <p>Participants map their own intake-to-engagement pipeline, identify two or three points where AI insertion is worth piloting, and build a structured-intake assistant and a client-update workflow during the session. The module closes with a scenario discussion on three borderline cases that test the firm's policy in concrete situations.</p>
+          <div class="shared-detail">
+            <strong>Pattern shared with Healthcare and Accounting.</strong> The intake-and-client-communication pattern is common to all three professional-services verticals. Participants will see how physicians and accountants are solving the same problem in a parallel cross-vertical breakout during the session.
+          </div>
+        </div>
+      </div>
+      <div class="field">
+        <div class="field-label">Learning objectives</div>
+        <div class="field-body">
+          <ul>
+            <li>Identify the highest-friction touchpoints in the firm's intake-to-engagement pipeline and assess where AI can plausibly reduce time, cost, or error.</li>
+            <li>Design a client intake and conflicts workflow that uses AI for triage, summarization, and initial routing without making advice-like statements to prospective clients.</li>
+            <li>Deploy AI for routine client communication (status updates, document requests, scheduling) in a way that preserves confidentiality and the lawyer's voice.</li>
+            <li>Recognize where AI-mediated client interactions raise unauthorized practice, fee-arrangement, and engagement-letter concerns.</li>
+            <li>Establish a written policy for staff on what front-of-firm AI use is and is not permitted, and how to document it.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="field">
+        <div class="field-label">Activities</div>
+        <div class="field-body">
+          <ul>
+            <li><span class="activity-type">Workshop.</span> Map the firm's current intake-to-engagement workflow and identify two to three points where AI insertion is worth piloting.</li>
+            <li><span class="activity-type">Hands-on lab.</span> Participants build a structured-intake assistant (form, follow-up questions, summary memo for the lawyer) using their tool of choice, with confidentiality and conflicts checks built in.</li>
+            <li><span class="activity-type">Hands-on lab.</span> Participants draft an AI-assisted client update workflow, from matter activity to a reviewable, voice-aligned client message.</li>
+            <li><span class="activity-type">Cross-vertical breakout.</span> Short exchange with healthcare and accounting participants on the same intake problem, surfacing patterns and divergences.</li>
+            <li><span class="activity-type">Scenario discussion.</span> Three borderline cases (prospective client volunteers facts before conflicts are run; AI summary of a call goes to the client unedited; chatbot on the firm website answers a substantive question), what should the firm have done?</li>
+          </ul>
+        </div>
+      </div>
+      <div class="field">
+        <div class="field-label">Deliverable</div>
+        <div class="field-body"><p>A front-of-firm AI policy and workflow package covering a one-page firm policy on permitted front-of-firm AI uses, a documented intake-with-AI workflow, a documented client-communication workflow, and a list of red-line scenarios where AI is not used.</p></div>
+      </div>
+      <div class="field">
+        <div class="field-label">Resources</div>
+        <div class="field-body">
+          <div class="resource-grid">
+            <div class="resource-card resource-card-pending" title="Coming soon">
+              <div class="resource-icon">TOOL</div>
+              <div class="resource-meta">
+                <div class="resource-title">Self-assessment tool</div>
+                <div class="resource-sub">Knowledge quiz and readiness scorecard with downloadable results</div>
+              </div>
+              <div class="resource-action">Coming soon</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="module" data-id="lg-04">
+    <div class="module-header" onclick="toggle(this)">
+      <div class="module-code">LG-04</div>
+      <div class="module-titles">
+        <h2 class="module-title">Governance, confidentiality, and compliance</h2>
+        <p class="module-subtitle">Law Society obligations, vendor due diligence, and a defensible firm-wide framework</p>
+      </div>
+      <div class="module-meta">        <span class="pill pill-share" title="Legal vertical only">Legal-only</span>
+      </div>
+      <div class="module-chevron">›</div>
+    </div>
+    <div class="module-body">
+      <div class="field">
+        <div class="field-label">Module overview</div>
+        <div class="field-body">
+          <p>The first three legal-specific modules treat AI as a tool. This one treats it as a structural obligation. Confidentiality and privilege now turn on vendor data practices; competence (Rule 3.1) now includes technological competence; supervision (Rule 6.1) extends to AI-mediated work product. A small firm that has not thought through governance, vendor selection, and supervision will eventually find a regulator, an insurer, or a client deciding its position for it.</p>
+          <p>The module walks participants through a working framework for the LSO obligations engaged by AI use, a vendor due diligence worksheet they complete against a tool the firm is using or considering, and a disclosure scenario discussion covering clients, courts, and insurers. The module closes with a drafting exercise: a one-page firm AI governance statement that participants leave with, ready to circulate internally.</p>
+        </div>
+      </div>
+      <div class="field">
+        <div class="field-label">Learning objectives</div>
+        <div class="field-body">
+          <ul>
+            <li>Apply a working framework for Law Society of Ontario obligations engaged by AI use: competence (Rule 3.1), confidentiality (Rule 3.3), supervision (Rule 6.1), and fees and disclosure (Rule 3.6).</li>
+            <li>Conduct vendor due diligence on an AI tool: data residency, training-data use, retention, sub-processors, breach notification, and exit terms.</li>
+            <li>Identify the points in the matter lifecycle where privilege and confidentiality are most exposed by AI use, and the safeguards that address each.</li>
+            <li>Understand the disclosure obligations to clients, courts, and insurers and decide where the firm's position should land.</li>
+            <li>Build a one-page firm AI governance statement appropriate for the firm, for internal use and, where appropriate, for clients.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="field">
+        <div class="field-label">Activities</div>
+        <div class="field-body">
+          <ul>
+            <li><span class="activity-type">Framework walk-through.</span> Facilitator-led mapping of LSO Rules 3.1, 3.3, 6.1, and 3.6 against the use cases from the prior legal modules; participants flag where their current practice is exposed.</li>
+            <li><span class="activity-type">Hands-on lab.</span> Participants complete a vendor due diligence worksheet against an AI tool currently used (or being considered) by the firm, and identify three contractual or operational changes required before continued use.</li>
+            <li><span class="activity-type">Scenario discussion.</span> Disclosure scenarios: what does the firm tell the client, the court, the insurer? Where are the lines today and where are they likely to move?</li>
+            <li><span class="activity-type">Drafting exercise.</span> Participants draft a one-page firm AI governance statement covering scope, permitted tools, confidentiality safeguards, supervision, and disclosure.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="field">
+        <div class="field-label">Deliverable</div>
+        <div class="field-body"><p>A governance package for the firm covering a completed LSO-rules-against-practice map, a vendor due diligence worksheet for at least one tool, a written position on client and court disclosure, and a one-page firm AI governance statement ready to circulate internally.</p></div>
+      </div>
+      <div class="field">
+        <div class="field-label">Resources</div>
+        <div class="field-body">
+          <div class="resource-grid">
+            <div class="resource-card resource-card-pending" title="Coming soon">
+              <div class="resource-icon">TOOL</div>
+              <div class="resource-meta">
+                <div class="resource-title">Self-assessment tool</div>
+                <div class="resource-sub">Knowledge quiz and readiness scorecard with downloadable results</div>
+              </div>
+              <div class="resource-action">Coming soon</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-label" style="margin-top: 40px;">
+    Resource bank <span class="count">9</span>
+  </div>
+  <p class="banks-intro">Working artifacts that sit alongside the modules and run across the full sprint. Each is a starting point you adapt to your firm.</p>
+
+  <div class="resources-grid">
+
+    <div class="resource-tile" data-shared="false">
+      <div class="resource-tile-icon">DOC</div>
+      <div class="resource-tile-meta">
+        <span class="tag tag-module">LG-04</span>
+        <span class="tag tag-shared-no">Legal-only</span>
+      </div>
+      <h3 class="resource-tile-title">Firm AI use policy template</h3>
+      <p class="resource-tile-desc">A one-page policy template covering scope, permitted uses, prohibited uses, approved tools, confidentiality, review and supervision, disclosure, documentation, and review cadence.</p>
+    </div>
+
+    <div class="resource-tile" data-shared="false">
+      <div class="resource-tile-icon">DOC</div>
+      <div class="resource-tile-meta">
+        <span class="tag tag-module">LG-03</span>
+        <span class="tag tag-shared-no">Legal-only</span>
+      </div>
+      <h3 class="resource-tile-title">Engagement letter starter</h3>
+      <p class="resource-tile-desc">Starter engagement letter with three alternative AI-use disclosure clauses (general, moderate, detailed) ready to select based on the firm's policy and the matter.</p>
+    </div>
+
+    <div class="resource-tile" data-shared="false">
+      <div class="resource-tile-icon">PROMPT</div>
+      <div class="resource-tile-meta">
+        <span class="tag tag-module">LG-02</span>
+        <span class="tag tag-shared-no">Legal-only</span>
+      </div>
+      <h3 class="resource-tile-title">Contract review prompts</h3>
+      <p class="resource-tile-desc">A working library of prompts for contract review: clause extraction, deviation analysis against a playbook, risk flagging, NDA quick review, and discovery clustering.</p>
+    </div>
+
+    <div class="resource-tile" data-shared="true">
+      <div class="resource-tile-icon">DOC</div>
+      <div class="resource-tile-meta">
+        <span class="tag tag-module">SH-01 / LG-04</span>
+        <span class="tag tag-shared-yes">
+          <span class="vertical-dot dot-tr"></span><span class="vertical-dot dot-hc"></span><span class="vertical-dot dot-ac"></span>
+          All four cohorts
+        </span>
+      </div>
+      <h3 class="resource-tile-title">Vendor due diligence checklist</h3>
+      <p class="resource-tile-desc">A structured checklist for evaluating an AI vendor before the firm commits: data handling, confidentiality, accuracy, integration, exit, insurance, and sub-processors.</p>
+    </div>
+
+    <div class="resource-tile" data-shared="true">
+      <div class="resource-tile-icon">DOC</div>
+      <div class="resource-tile-meta">
+        <span class="tag tag-module">SH-01 / LG-04</span>
+        <span class="tag tag-shared-yes">
+          <span class="vertical-dot dot-tr"></span><span class="vertical-dot dot-hc"></span><span class="vertical-dot dot-ac"></span>
+          All four cohorts
+        </span>
+      </div>
+      <h3 class="resource-tile-title">Security and privacy checklist</h3>
+      <p class="resource-tile-desc">A checklist for the security and privacy posture of any AI tool the firm is using or considering: data residency, retention, access controls, breach notification, and audit logging.</p>
+    </div>
+
+    <div class="resource-tile" data-shared="false">
+      <div class="resource-tile-icon">DOC</div>
+      <div class="resource-tile-meta">
+        <span class="tag tag-module">LG-02</span>
+        <span class="tag tag-shared-no">Legal-only</span>
+      </div>
+      <h3 class="resource-tile-title">Document review protocol</h3>
+      <p class="resource-tile-desc">A protocol covering when AI is used for contract review, document review, and research; verification steps before AI output influences advice or filings; and the matters and clients excluded from AI-assisted review.</p>
+    </div>
+
+    <div class="resource-tile" data-shared="true">
+      <div class="resource-tile-icon">GUIDE</div>
+      <div class="resource-tile-meta">
+        <span class="tag tag-module">SH-02</span>
+        <span class="tag tag-shared-yes">
+          <span class="vertical-dot dot-tr"></span><span class="vertical-dot dot-hc"></span><span class="vertical-dot dot-ac"></span>
+          All four cohorts
+        </span>
+      </div>
+      <h3 class="resource-tile-title">Editing tips and tricks</h3>
+      <p class="resource-tile-desc">Practical techniques for editing AI-generated output efficiently: voice alignment, structure shaping, factual verification passes, and the moves that separate a clean draft from one that gets sent.</p>
+    </div>
+
+    <div class="resource-tile" data-shared="true">
+      <div class="resource-tile-icon">GUIDE</div>
+      <div class="resource-tile-meta">
+        <span class="tag tag-module">SH-01 / LG-02</span>
+        <span class="tag tag-shared-yes">
+          <span class="vertical-dot dot-tr"></span><span class="vertical-dot dot-hc"></span><span class="vertical-dot dot-ac"></span>
+          All four cohorts
+        </span>
+      </div>
+      <h3 class="resource-tile-title">Avoiding hallucinations and bias</h3>
+      <p class="resource-tile-desc">A working guide to the most common AI failure modes (fabricated citations, confidently wrong facts, training-data bias) with practical detection techniques and review patterns.</p>
+    </div>
+
+    <div class="resource-tile" data-shared="true">
+      <div class="resource-tile-icon">LIST</div>
+      <div class="resource-tile-meta">
+        <span class="tag tag-module">All modules</span>
+        <span class="tag tag-shared-yes">
+          <span class="vertical-dot dot-tr"></span><span class="vertical-dot dot-hc"></span><span class="vertical-dot dot-ac"></span>
+          All four cohorts
+        </span>
+      </div>
+      <h3 class="resource-tile-title">Additional self-training resources</h3>
+      <p class="resource-tile-desc">A curated list of further reading, courses, newsletters, podcasts, and demos for participants who want to go deeper on any of the module material between sessions and after the sprint ends.</p>
+    </div>
+
+  </div>
+
+  </div>
+
+  <div class="view view-sequencing" id="view-sequencing" style="display: none;">
+
+    <div class="seq-intro">
+      <p>How the legal track sequences across the 30-day sprint. The shared track runs first (all four cohorts in the room together), followed by legal-only modules in cohort. Drop-in office hours run across the full sprint rather than slotting into one week.</p>
+    </div>
+
+    <div class="seq-legend">
+      <div class="seq-legend-item">
+        <div class="seq-legend-swatch seq-shared"></div>
+        <span>Shared (all four cohorts)</span>
+      </div>
+      <div class="seq-legend-item">
+        <div class="seq-legend-swatch seq-legal"></div>
+        <span>Legal-only</span>
+      </div>
+      <div class="seq-legend-item">
+        <div class="seq-legend-swatch seq-officehours"></div>
+        <span>Drop-in office hours (always-on)</span>
+      </div>
+    </div>
+
+    <div class="timeline">
+
+      <div class="week-header">
+        <div class="week-header-corner">Track</div>
+        <div class="week-header-cell">
+          <div class="week-num">Week 1</div>
+          <div class="week-label">Orient</div>
+          <div class="week-dates">Days 1 to 7</div>
+        </div>
+        <div class="week-header-cell">
+          <div class="week-num">Week 2</div>
+          <div class="week-label">Build</div>
+          <div class="week-dates">Days 8 to 14</div>
+        </div>
+        <div class="week-header-cell">
+          <div class="week-num">Week 3</div>
+          <div class="week-label">Deepen</div>
+          <div class="week-dates">Days 15 to 21</div>
+        </div>
+        <div class="week-header-cell">
+          <div class="week-num">Week 4</div>
+          <div class="week-label">Close</div>
+          <div class="week-dates">Days 22 to 30</div>
+        </div>
+      </div>
+
+      <div class="lane">
+        <div class="lane-label">
+          <div class="lane-name lane-name-shared">Shared</div>
+          <div class="lane-sub">All 4 cohorts</div>
+        </div>
+        <div class="week-cell">
+          <div class="session session-shared">
+            <div class="session-code session-code-shared">SH-01</div>
+            <div class="session-title">Getting ready for AI</div>
+          </div>
+        </div>
+        <div class="week-cell">
+          <div class="empty-cell">·</div>
+        </div>
+        <div class="week-cell">
+          <div class="session session-shared">
+            <div class="session-code session-code-shared">SH-02</div>
+            <div class="session-title">Productivity &amp; business process automation</div>
+          </div>
+        </div>
+        <div class="week-cell">
+          <div class="empty-cell">·</div>
+        </div>
+      </div>
+
+      <div class="lane">
+        <div class="lane-label">
+          <div class="lane-name lane-name-legal">Legal</div>
+          <div class="lane-sub">Cohort-only</div>
+        </div>
+        <div class="week-cell">
+          <div class="empty-cell">·</div>
+        </div>
+        <div class="week-cell">
+          <div class="session session-legal">
+            <div class="session-code session-code-legal">LG-01</div>
+            <div class="session-title">Drafting with AI</div>
+          </div>
+          <div class="session session-legal">
+            <div class="session-code session-code-legal">LG-02</div>
+            <div class="session-title">Document review, research &amp; discovery</div>
+          </div>
+        </div>
+        <div class="week-cell">
+          <div class="session session-legal">
+            <div class="session-code session-code-legal">LG-03</div>
+            <div class="session-title">Front-of-firm &amp; client-facing AI</div>
+          </div>
+        </div>
+        <div class="week-cell">
+          <div class="session session-legal">
+            <div class="session-code session-code-legal">LG-04</div>
+            <div class="session-title">Governance, confidentiality &amp; compliance</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lane">
+        <div class="lane-label">
+          <div class="lane-name lane-name-shared">Office hours</div>
+          <div class="lane-sub">Always-on</div>
+        </div>
+        <div class="officehours-bar">
+          <div class="officehours-content">
+            <div class="officehours-code">SH-03</div>
+            <div class="officehours-title">Drop-in office hours</div>
+            <div class="officehours-sub">Bespoke 1:1, organization working sessions, and drop-in office hours across all 4 weeks</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="seq-notes">
+      <div class="seq-notes-title">Sequencing notes</div>
+      <ul>
+        <li><strong>Week 1, shared.</strong> All four cohorts begin together with SH-01 Getting ready for AI. The shared start anchors a common vocabulary and risk frame before each vertical splits off.</li>
+        <li><strong>Week 2, legal split.</strong> The legal cohort moves into the highest-volume use cases first (drafting and document review), so participants get hands on the most leveraged tools early.</li>
+        <li><strong>Week 3, shared mid-point + legal deep-dive.</strong> The four cohorts come back together for SH-02 (productivity and business process automation), with the legal cohort also running LG-03 front-of-firm during the week.</li>
+        <li><strong>Week 4, governance close.</strong> Legal closes with LG-04 governance and compliance, which depends on the practical experience accumulated in weeks 2 and 3.</li>
+        <li><strong>Office hours throughout.</strong> SH-03 is not a weekly session; it is open booking against the facilitator across the 30 days, sized to demand, and available to all four cohorts.</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <footer>
+    <span>BHive AI Adoption Curriculum, Legal track, Draft v0.6</span>
+    <span>Curriculum Design and Delivery Lead: Abdi Aidid</span>
+  </footer>
+
+</div>
+
+<script>
+function toggle(headerEl) {
+  const module = headerEl.parentElement;
+  module.classList.toggle('open');
+}
+function setAll(open) {
+  document.querySelectorAll('.module').forEach(m => {
+    if (open) m.classList.add('open');
+    else m.classList.remove('open');
+  });
+}
+function switchView(view) {
+  document.querySelectorAll('.view-tab').forEach(t => {
+    t.classList.toggle('active', t.dataset.view === view);
+  });
+  document.getElementById('view-curriculum').style.display = view === 'curriculum' ? '' : 'none';
+  document.getElementById('view-sequencing').style.display = view === 'sequencing' ? '' : 'none';
+}
+</script>
+</body>
+</html>
